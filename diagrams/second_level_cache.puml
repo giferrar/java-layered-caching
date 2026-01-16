@@ -1,0 +1,28 @@
+@startuml Second Level Cache Flow
+
+title Second Level Cache Access Flow
+
+start
+
+:Receive Request for Data;
+:Check First Level Cache (L1);
+
+if (Data in L1 Cache?) then (yes)
+    :Return Data from L1;
+    stop
+else (no)
+    :Check Second Level Cache (L2);
+
+    if (Data in L2 Cache?) then (yes)
+        :Return Data from L2;
+        stop
+    else (no)
+        :Load Data from Database;
+        : Update L1 and L2 Cache;
+        :Return Data from DB;
+    endif
+endif
+
+stop
+
+@enduml

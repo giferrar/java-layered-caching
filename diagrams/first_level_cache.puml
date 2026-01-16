@@ -1,0 +1,38 @@
+@startuml First Level Cache
+
+' Define styles
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+' Define participants
+participant "Client" as client
+participant "Application" as app
+participant "First Level Cache" as cache
+participant "Database" as db
+
+' Initial state
+note over client,db: Initial State
+client -> app: Request Data(ID=123)
+app -> cache: Check if data exists in cache
+cache --> app: Cache Miss
+app -> db: Query Database for ID=123
+db --> app: Return Data
+app -> cache: Store Data in Cache
+app --> client: Return Data
+
+' Cached state
+note over client,db: Subsequent Request - Cache Hit
+client -> app: Request Data(ID=123) again
+app -> cache: Check if data exists in cache
+cache --> app: Cache Hit - Return Cached Data
+app --> client: Return Cached Data
+
+' Update scenario
+client -> app: Update Data(ID=123)
+app -> db: Update Data in Database
+db --> app: Acknowledge Update
+app -> cache: Invalidate/Update Cache
+app --> client: Confirm Update
+
+@enduml
